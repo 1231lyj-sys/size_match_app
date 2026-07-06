@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>브랜드별 사이즈 추천</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+  <h1>브랜드별 사이즈 추천</h1>
+  <p class="subtitle">신체 스펙을 입력하면 브랜드별 의류/신발 사이즈를 추천해드려요.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-target="clothingTab">의류 사이즈</button>
+    <button class="tab-btn" data-target="shoeTab">신발 사이즈</button>
+  </div>
+
+  <section id="clothingTab" class="tab-panel active">
+    <form id="clothingForm">
+      <div class="field-row">
+        <label>키(cm)<input type="number" id="height" required min="140" max="210" value="178" /></label>
+        <label>몸무게(kg)<input type="number" id="weight" required min="30" max="150" value="75" /></label>
+      </div>
+
+      <fieldset>
+        <legend>체형 특징 (해당되는 항목 모두 선택)</legend>
+        <div class="flag-grid">
+          <label><input type="checkbox" class="bodyFlag" value="shoulder" /> 어깨가 넓은 편</label>
+          <label><input type="checkbox" class="bodyFlag" value="belly" /> 배가 나온 편</label>
+          <label><input type="checkbox" class="bodyFlag" value="thigh" /> 허벅지가 굵은 편</label>
+          <label><input type="checkbox" class="bodyFlag" value="calf" /> 종아리가 굵은 편</label>
+          <label><input type="checkbox" class="bodyFlag" value="slim" /> 마른 편</label>
+          <label><input type="checkbox" class="bodyFlag" value="muscular" /> 근육량이 많은 편</label>
+        </div>
+      </fieldset>
+
+      <label>선호하는 핏
+        <select id="fitPref">
+          <option value="normal">정핏(보통)</option>
+          <option value="slim">슬림핏 선호</option>
+          <option value="loose">루즈핏 선호</option>
+        </select>
+      </label>
+
+      <label class="checkbox-inline">
+        <input type="checkbox" id="useAnchor" />
+        이미 잘 맞는 브랜드/사이즈가 있어요 (있으면 정확도가 올라가요)
+      </label>
+
+      <div id="anchorFields" class="field-row" style="display:none;">
+        <label>기준 브랜드
+          <select id="anchorBrand"></select>
+        </label>
+        <label>부위
+          <select id="anchorCategory">
+            <option value="both">상하의 세트업</option>
+            <option value="top">상의만</option>
+            <option value="bottom">하의만</option>
+          </select>
+        </label>
+        <label>사이즈
+          <select id="anchorSize">
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L" selected>L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+        </label>
+      </div>
+
+      <label>추천받을 브랜드
+        <select id="targetBrand"></select>
+      </label>
+
+      <button type="submit">사이즈 추천받기</button>
+    </form>
+
+    <div id="clothingResult" class="result"></div>
+  </section>
+
+  <section id="shoeTab" class="tab-panel">
+    <form id="shoeForm">
+      <div class="field-row">
+        <label>평소 잘 맞는 브랜드
+          <select id="shoeAnchorBrand"></select>
+        </label>
+        <label>그 브랜드 사이즈(mm)
+          <input type="number" id="shoeAnchorMm" required min="220" max="320" step="5" value="270" />
+        </label>
+      </div>
+
+      <label>발볼
+        <select id="widthPref">
+          <option value="normal">보통</option>
+          <option value="wide">넓은 편</option>
+          <option value="narrow">좁은 편</option>
+        </select>
+      </label>
+
+      <label>추천받을 브랜드
+        <select id="shoeTargetBrand"></select>
+      </label>
+
+      <button type="submit">신발 사이즈 변환</button>
+    </form>
+
+    <div id="shoeResult" class="result"></div>
+  </section>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
