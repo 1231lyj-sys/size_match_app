@@ -1,0 +1,25 @@
+name: FC Barcelona News to Telegram
+
+on:
+  schedule:
+    # 23:00 UTC = 08:00 KST (UTC+9)
+    - cron: '0 23 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  send-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Send FC Barcelona news digest to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/barcelona-news-telegram.js
