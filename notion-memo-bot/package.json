@@ -1,0 +1,17 @@
+{
+  "name": "notion-memo-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "텔레그램으로 보낸 메모를 Claude로 분류해 Notion에 저장하는 상시 구동 봇",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "@notionhq/client": "^2.2.15",
+    "dotenv": "^16.4.5",
+    "node-telegram-bot-api": "^1.1.2"
+  }
+}
